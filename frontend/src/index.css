@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ── */
+:root {
+  --bg-primary:   #080c18;
+  --bg-card:      #0f1628;
+  --bg-card-alt:  #131c32;
+  --border-dim:   rgba(255, 255, 255, 0.07);
+  --border-glow:  rgba(59, 130, 246, 0.3);
+  --text-primary: #e8eaf6;
+  --text-muted:   #6b7280;
+  --text-dim:     #4b5563;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+/* ── Glass card ── */
+.glass-card {
+  background: linear-gradient(135deg, rgba(15, 22, 40, 0.95) 0%, rgba(19, 28, 50, 0.9) 100%);
+  border: 1px solid var(--border-dim);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.08);
+}
+
+/* ── Metric card accent borders ── */
+.card-temp   { border-top: 2px solid #f97316; }
+.card-hum    { border-top: 2px solid #06b6d4; }
+.card-wind   { border-top: 2px solid #8b5cf6; }
+
+/* ── Connection dot pulse ── */
+.dot-connected {
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  animation: dotPulse 2s infinite;
+  border-radius: 50%;
+}
+.dot-disconnected { background: #ef4444; border-radius: 50%; }
+.dot-connecting   {
+  background: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+  animation: dotPulse 1.2s infinite;
+  border-radius: 50%;
+}
+
+@keyframes dotPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70%  { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ── D3 chart styles ── */
+.chart-axis text { fill: #4b5563; font-size: 11px; font-family: 'JetBrains Mono', monospace; }
+.chart-axis path, .chart-axis line { stroke: rgba(255,255,255,0.07); }
+.chart-grid line { stroke: rgba(255,255,255,0.04); stroke-dasharray: 3,3; }
+.chart-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.chart-area { opacity: 0.15; }
+.chart-dot  { r: 3; }
+
+/* ── Error banner ── */
+.error-banner {
+  background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.08));
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Header gradient ── */
+.header-gradient {
+  background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Number counter animation ── */
+.metric-value {
+  font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.3s ease;
+}
+
+/* ── Shimmer skeleton ── */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.06) 50%,
+    rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Status chip ── */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid;
+  transition: all 0.3s ease;
+}
+
+/* ── Micro-animation for value change ── */
+@keyframes valueFlash {
+  0%   { opacity: 0.4; transform: scale(0.97); }
+  50%  { opacity: 1;   transform: scale(1.02); }
+  100% { opacity: 1;   transform: scale(1); }
+}
+.value-updated {
+  animation: valueFlash 0.35s ease-out;
+}
